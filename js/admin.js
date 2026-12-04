@@ -15,6 +15,7 @@ const EDITION_LABELS={"snatch-trainspotting":"SNATCH × TRAINSPOTTING · 06/12",
 const currentEdition=()=>String($("eventFilter").value||"snatch-trainspotting");
 const editionQuery=()=>"?event="+encodeURIComponent(currentEdition());
 $("eventFilter").value=new URL(location.href).searchParams.get("event")==="primetime"?"primetime":"snatch-trainspotting";
+let extraSelection=null;
 let selection=null;
 let deleteSelection=null;
 let busy=false;
@@ -267,6 +268,14 @@ function draw(){
    review.addEventListener("click",()=>openReview(order));
    actions.appendChild(review);
   }
+  if(!isTest&&currentEdition()==="snatch-trainspotting"&&
+    ["pending","verified","courtesy"].includes(order.status)&&
+    (order.kon_order_lines||[]).some(l=>["double","trainspotting","post"].includes(l.kon_products?.slug))){
+   const add=el("button","SUMAR ENTRADAS +");
+   add.type="button";
+   add.addEventListener("click",()=>openExtra(order));
+   actions.appendChild(add);
+  }
   if(order.source==="web"){
     const remove=el("button","ELIMINAR RESERVA","delete-order-btn");
     remove.type="button";
@@ -277,6 +286,66 @@ function draw(){
   list.appendChild(card);
  });
 }
+function openExtra(order){
+ extraSelection=order;
+ $("extraTitle").textContent="SUMAR ENTRADAS · "+order.order_code;
+ $("extraDetails").replaceChildren(
+  reviewText("Comprador",order.full_name),
+  reviewText("Importe original (sin cambios)",currency(order.amount_expected_ars))
+ );
+ const select=$("extraProduct");
+ select.replaceChildren();
+ (order.kon_order_lines||[]).forEach(line=>{
+  const slug=line.kon_products?.slug;
+  if(!["double","trainspotting","post"].includes(slug))return;
+  const option=document.createElement("option");
+  option.value=slug;
+  option.textContent=(line.kon_products?.label||slug)+" · "+line.quantity+" actuales";
+  select.appendChild(option);
+ });
+ $("extraQuantity").value="1";
+ updateExtraPreview();
+ $("extraDialog").showModal();
+}
+function closeExtra(){
+ $("extraDialog").close();
+ extraSelection=null;
+}
+function updateExtraPreview(){
+ const line=(extraSelection?.kon_order_lines||[]).find(l=>l.kon_products?.slug===$("extraProduct").value);
+ const extra=Number($("extraQuantity").value);
+ $("extraPreview").textContent=line&&Number.isInteger(extra)&&extra>0&&extra<=20
+  ?"Esta entrada pasa de "+line.quantity+" a "+(line.quantity+extra)+" para esta persona."
+  :"Ingresá una cantidad entre 1 y 20.";
+}
+$("closeExtra").addEventListener("click",closeExtra);
+$("cancelExtra").addEventListener("click",closeExtra);
+$("extraProduct").addEventListener("change",updateExtraPreview);
+$("extraQuantity").addEventListener("input",updateExtraPreview);
+$("extraForm").addEventListener("submit",async(event)=>{
+ event.preventDefault();
+ if(busy||!extraSelection||!$("extraForm").reportValidity())return;
+ const slug=$("extraProduct").value;
+ const line=(extraSelection.kon_order_lines||[]).find(l=>l.kon_products?.slug===slug);
+ const qty=Number($("extraQuantity").value);
+ if(!line||!Number.isInteger(qty)||qty<1||qty>20)return;
+ busy=true;$("saveExtra").disabled=true;
+ try{
+  const response=await call("admin-add-tickets",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    order_id:extraSelection.id,event:currentEdition(),environment:$("environmentFilter").value,
+    product_slug:slug,extra_qty:qty,expected_quantity:line.quantity
+   })
+  });
+  closeExtra();
+  notice(qty+" entrada"+(qty===1?"":"s")+" adicional"+(qty===1?"":"es")+" registrada"+(qty===1?"":"s")+". Se actualizará la planilla con la próxima sincronización.");
+  await loadOrders();
+ }catch(error){
+  const msg=String(error?.message||"");
+  notice(({not_enough_capacity:"No quedan cupos suficientes.",stale_quantity:"La cantidad del pedido cambió. Actualizá el panel e intentá de nuevo.",order_not_editable:"Este pedido ya no permite agregar entradas.",order_expired:"El pedido está vencido.",quantity_limit:"Supera el límite de entradas por producto."})[msg]||msg||"No se pudieron sumar entradas.");
+ }finally{busy=false;$("saveExtra").disabled=false;}
+});
 function canConfirmDelete(){
  return Boolean(deleteSelection&&!busy&&$("deleteChecked").checked&&
   $("deleteCode").value.trim().toUpperCase()===deleteSelection.order_code);
