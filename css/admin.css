@@ -64,3 +64,7 @@ dialog{max-width:610px;width:calc(100% - 25px);max-height:90vh;overflow:auto;bor
 @media(max-width:800px){
  .order > div:last-child{width:100%}
 }
+
+/* Importe y estado: etiqueta en su propio renglón, sin pegarse al precio. */
+.order > div:nth-child(3) > strong{display:block;line-height:1.1;margin-top:3px}
+.order > div:nth-child(3) > .status{display:table;width:max-content;max-width:100%;margin:10px 0 0;line-height:1.2;vertical-align:top}
