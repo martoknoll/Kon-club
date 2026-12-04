@@ -66,7 +66,7 @@ async function getInventory(eventId:string){
 }
 async function updateLegacyInventory(req:Request,payload:JsonValue,origin:string|null){
  const access=await sheetAccess(req);
- if(!access||!["halloween","beavers","primetime"].includes(access.event_slug)||
+ if(!access||!["halloween","beavers","primetime","snatch-trainspotting"].includes(access.event_slug)||
     access.spreadsheet_id!==LIVE_SHEET_ID)
    return fail("sync_not_authorized",401,origin);
  const fields=["general","post","fanzine","legacy_rows"];
@@ -110,7 +110,8 @@ async function inventorySummary(req:Request,origin:string|null){
   general:Number(snap?.general_qty||0),post:Number(snap?.post_qty||0),
   fanzine:Number(snap?.fanzine_qty||0)
  };
- const webOnly=event.slug==="primetime";
+ const isDecember=event.slug==="snatch-trainspotting";
+ const webOnly=event.slug==="primetime"||isDecember;
  const margin:Record<string,number>=webOnly
   ? {general:2,post:2,fanzine:1}
   : {general:Number(snap?.safety_margin_general||0),
@@ -120,6 +121,10 @@ async function inventorySummary(req:Request,origin:string|null){
   .filter(p=>p.slug==="general"||p.slug==="post")
   .reduce((n,p)=>n+Number(reserved[p.id]||0),0);
  const sharedRemaining=Math.max(0,98-roomWebReserved);
+ const decemberUsed=(slug:string)=>Number((prods.data||[]).filter(p=>p.slug===slug).reduce((n,p)=>n+Number(reserved[p.id]||0),0));
+ const dDouble=decemberUsed("double"),dTrain=dDouble+decemberUsed("trainspotting");
+ const dPost=dTrain+decemberUsed("post");
+ const dCaps:Record<string,number>={double:Math.max(0,Math.min(100-dDouble,100-dTrain,100-dPost)),trainspotting:Math.max(0,Math.min(100-dTrain,100-dPost)),post:Math.max(0,100-dPost),fanzine:Math.max(0,20-decemberUsed("fanzine"))};
  const products=(prods.data||[]).map(p=>{
   const quantity=Number(reserved[p.id]||0);
   const old=Number(legacy[p.slug]||0);
@@ -127,7 +132,7 @@ async function inventorySummary(req:Request,origin:string|null){
   const cap=p.capacity===null?null:Number(p.capacity);
   return {slug:p.slug,label:p.label,price_ars:p.price_ars,capacity:cap,
    legacy:old,web:quantity,buffer,
-   remaining:cap===null?null:Math.max(0,webOnly&&["general","post"].includes(p.slug)?Math.min(cap-old-quantity-buffer,sharedRemaining):cap-old-quantity-buffer)};
+   remaining:cap===null?null:isDecember?Math.min(Math.max(0,cap-quantity),dCaps[p.slug]??Math.max(0,cap-quantity)):Math.max(0,webOnly&&["general","post"].includes(p.slug)?Math.min(cap-old-quantity-buffer,sharedRemaining):cap-old-quantity-buffer)};
  });
  return respond({ok:true,legacy_rows:Number(snap?.legacy_rows||0),
   legacy_last_synced_at:snap?.last_synced_at||null,legacy_fresh:liveInventoryFresh(snap),web_only:webOnly,shared_room_remaining:webOnly?sharedRemaining:null,
@@ -138,7 +143,7 @@ async function getCatalog(req:Request, origin:string|null) {
   const isTest=new URL(req.url).searchParams.get("environment")==="test";
   if(isTest && !(await adminFromRequest(req)))return fail("unauthorized",401,origin);
   const slug=isTest?"halloween-staging":(new URL(req.url).searchParams.get("event")||"halloween");
-  if(!isTest && !["halloween","beavers","primetime"].includes(slug))return fail("invalid_event",400,origin);
+  if(!isTest && !["halloween","beavers","primetime","snatch-trainspotting"].includes(slug))return fail("invalid_event",400,origin);
   const { data: events, error: eventError } = await db.from("kon_events")
     .select("id,slug,title,starts_at,address,sales_open,bank_alias").eq("slug",slug).limit(1);
   if (eventError || !events?.length) throw new Error("Catalog unavailable");
@@ -148,7 +153,7 @@ async function getCatalog(req:Request, origin:string|null) {
     .eq("event_id",event.id).eq("enabled",true).order("sort_order");
   if (productError) throw new Error("Products unavailable");
   const snapshot=isTest?null:await getInventory(event.id);
-  const inventoryReady=isTest||slug==="primetime"||(liveInventoryFresh(snapshot)&&
+  const inventoryReady=isTest||slug==="primetime"||slug==="snatch-trainspotting"||(liveInventoryFresh(snapshot)&&
     (products||[]).length>0&&products.every(p=>p.capacity!==null&&Number(p.capacity)>0));
   const open=Boolean(event.sales_open&&inventoryReady);
   return respond({ok:true,
@@ -184,7 +189,7 @@ async function createOrder(req: Request, payload: JsonValue, origin: string | nu
      instagram!=="@konclub_prueba" || payload.firstTime!==false))
     return fail("test_data_only",400,origin);
   const eventSlug=isTest?"halloween-staging":String(payload.event||"halloween");
-  if(!isTest && !["halloween","beavers","primetime"].includes(eventSlug))return fail("invalid_event",400,origin);
+  if(!isTest && !["halloween","beavers","primetime","snatch-trainspotting"].includes(eventSlug))return fail("invalid_event",400,origin);
   const tokenBytes=crypto.getRandomValues(new Uint8Array(32));
   const claimToken=Array.from(tokenBytes).map(b=>b.toString(16).padStart(2,"0")).join("");
   const tokenHash=await digest(claimToken);
@@ -278,6 +283,33 @@ async function listOrders(req: Request, origin: string|null){
   if(error){console.error("orders_error",error.message);return fail("unable_to_list",500,origin);}
   return respond({ok:true,orders:data||[],admin:admin.email,environment},200,origin);
 }
+async function adminAddTickets(req:Request,payload:JsonValue,origin:string|null){
+ const admin=await adminFromRequest(req);
+ if(!admin)return fail("unauthorized",401,origin);
+ if(payload.environment!=="real"||payload.event!=="snatch-trainspotting"||
+    !validUuid(payload.order_id)||
+    !["double","trainspotting","post"].includes(String(payload.product_slug))||
+    !Number.isInteger(payload.extra_qty)||Number(payload.extra_qty)<1||Number(payload.extra_qty)>20||
+    !Number.isInteger(payload.expected_quantity)||Number(payload.expected_quantity)<1)
+   return fail("invalid_input",400,origin);
+ const {data,error}=await db.rpc("kon_admin_add_tickets",{
+  p_order_id:payload.order_id,p_product_slug:payload.product_slug,
+  p_extra_qty:payload.extra_qty,p_expected_quantity:payload.expected_quantity,
+  p_actor_email:admin.email,p_actor_id:admin.id
+ });
+ if(error){
+  const message=String(error.message||"");
+  if(/not_enough_capacity/.test(message))return fail("not_enough_capacity",409,origin);
+  if(/stale_quantity/.test(message))return fail("stale_quantity",409,origin);
+  if(/order_not_editable|order_expired|product_not_on_order|quantity_limit/.test(message))
+    return fail(message.match(/order_not_editable|order_expired|product_not_on_order|quantity_limit/)?.[0]||"invalid_order",409,origin);
+  if(/order_not_found|product_not_found|event_not_allowed|invalid_input/.test(message))
+    return fail("invalid_order",400,origin);
+  console.error("admin_add_tickets_failed",error.code);
+  return fail("unable_to_add_tickets",500,origin);
+ }
+ return respond({ok:true,result:data},200,origin);
+}
 async function approveOrder(req:Request,payload:JsonValue,origin:string|null){
  const admin=await adminFromRequest(req);
  if(!admin)return fail("unauthorized",401,origin);
@@ -324,7 +356,7 @@ async function deleteOrder(req:Request,payload:JsonValue,origin:string|null){
    payload.confirmation!==true||payload.confirm_no_real_payment!==true||
    payload.reason!=="test_record")
    return fail("delete_confirmation_required",400,origin);
- const slug=payload.environment==="test"?"halloween-staging":"primetime";
+ const slug=payload.environment==="test"?"halloween-staging":String(payload.event||"primetime");
  const {data:event,error:eventError}=await db.from("kon_events").select("id").eq("slug",slug).maybeSingle();
  if(eventError||!event)return fail("event_unavailable",404,origin);
  const {data:order,error:orderError}=await db.from("kon_orders")
@@ -388,7 +420,7 @@ async function sheetAccess(req:Request){
   .eq("secret_sha256",hash).eq("enabled",true).maybeSingle();
  if(error||!data||!data.enabled||!data.secret_sha256)return null;
  // A stale Apps Script must never report another edition's inventory.
- if(["beavers","primetime"].includes(data.event_slug) && req.headers.get("x-kon-sheet-tab")!==encodeURIComponent(data.tab_title))return null;
+ if(["beavers","primetime","snatch-trainspotting"].includes(data.event_slug) && req.headers.get("x-kon-sheet-tab")!==encodeURIComponent(data.tab_title))return null;
  return data;
 }
 async function sheetExport(req:Request,origin:string|null){
@@ -403,14 +435,14 @@ async function sheetExport(req:Request,origin:string|null){
  if(error)return fail("sync_unavailable",500,origin);
  const deletedOrderIds=(data||[]).filter(o=>o.deleted_at).map(o=>o.id);
  const orders=(data||[]).filter(o=>!o.deleted_at||Boolean(o.sheets_row_key)).map(o=>{
-  const quantities:Record<string,number>={general:0,post:0,fanzine:0};
+  const quantities:Record<string,number>={general:0,post:0,tony:0,trainspotting:0,double:0,fanzine:0};
   (o.kon_order_lines||[]).forEach((l:JsonValue)=>{
    const product=l.kon_products as JsonValue | null;
    const slug=product?.slug as string;
    if(slug && Object.hasOwn(quantities,slug))quantities[slug]+=Number(l.quantity||0);
   });
   return {id:o.id,code:o.order_code,name:o.full_name,email:o.email,instagram:o.instagram,
-   general:quantities.general,post:quantities.post,fanzine:quantities.fanzine,
+   general:quantities.general,post:quantities.post,tony:quantities.tony,trainspotting:quantities.trainspotting,double:quantities.double,fanzine:quantities.fanzine,
    status:o.deleted_at?"cancelled":o.status,expected:o.amount_expected_ars,received:o.amount_received_ars,
    note:o.admin_note,source:o.source,from_promoted_reel:o.from_promoted_reel===true,first_time:o.first_time,sheet_row_key:o.sheets_row_key,
    created_at:o.created_at,verified_at:o.verified_at};
@@ -425,15 +457,28 @@ async function sheetAcknowledge(req:Request,payload:JsonValue,origin:string|null
  const rowKey=access.tab_title+":"+String(payload.row);
  const {data:event}=await db.from("kon_events").select("id").eq("slug",access.event_slug).maybeSingle();
  if(!event)return fail("event_unavailable",404,origin);
- const {data:order,error:findError}=await db.from("kon_orders").select("id,sheets_row_key")
+ const {data:order,error:findError}=await db.from("kon_orders").select("id,sheets_row_key,status,deleted_at")
    .eq("id",payload.order_id).eq("event_id",event.id).maybeSingle();
  if(findError||!order)return fail("not_found",404,origin);
- if(order.sheets_row_key && order.sheets_row_key!==rowKey)return fail("conflicting_sheet_row",409,origin);
+ if(order.status==="cancelled"||order.deleted_at)return fail("cancelled_order_cannot_ack",409,origin);
  if(order.sheets_row_key===rowKey)return respond({ok:true,unchanged:true},200,origin);
- const {data:changed,error}=await db.from("kon_orders").update({sheets_row_key:rowKey})
-  .eq("id",order.id).is("sheets_row_key",null).select("id").maybeSingle();
+ // Physical deletion of cancelled rows shifts subsequent rows. The previous key
+ // can belong to a cancelled order or an order not yet reconciled this pass.
+ // Release only the occupant of this same event and target key.
+ const {data:occupant,error:occupantError}=await db.from("kon_orders")
+  .select("id").eq("event_id",event.id).eq("sheets_row_key",rowKey).maybeSingle();
+ if(occupantError)return fail("row_lookup_failed",500,origin);
+ if(occupant&&occupant.id!==order.id){
+   const {error:releaseError}=await db.from("kon_orders")
+    .update({sheets_row_key:null}).eq("event_id",event.id)
+    .eq("id",occupant.id).eq("sheets_row_key",rowKey);
+   if(releaseError)return fail("row_release_failed",500,origin);
+ }
+ const {data:changed,error}=await db.from("kon_orders")
+  .update({sheets_row_key:rowKey}).eq("id",order.id).eq("event_id",event.id)
+  .select("id").maybeSingle();
  if(error||!changed)return fail("conflicting_sheet_row",409,origin);
- return respond({ok:true},200,origin);
+ return respond({ok:true,reassigned:true},200,origin);
 }
 async function sheetReview(req:Request,payload:JsonValue,origin:string|null){
  const access=await sheetAccess(req);
@@ -469,7 +514,7 @@ async function pairSheets(req:Request,payload:JsonValue,origin:string|null){
  const isTest=payload.environment==="test";
  if(payload.environment!==undefined&&!["test","real"].includes(String(payload.environment)))
    return fail("invalid_environment",400,origin);
- const connectorId=isTest?2:1;
+ const connectorId=isTest?2:(payload.event==="snatch-trainspotting"?3:1);
  const {data:connector}=await db.from("kon_sheet_connectors").select("id,spreadsheet_id,tab_title").eq("id",connectorId).maybeSingle();
  if(!connector)return fail("connector_not_found",404,origin);
  const bytes=crypto.getRandomValues(new Uint8Array(32));
@@ -641,6 +686,11 @@ Deno.serve(async(req:Request)=>{
       const len=Number(req.headers.get("content-length")||"0");
       if(len>2000)return fail("payload_too_large",413,origin);
       return await deleteOrder(req,await req.json() as JsonValue,origin);
+    }
+    if(req.method==="POST"&&path==="admin-add-tickets"){
+      const len=Number(req.headers.get("content-length")||"0");
+      if(len>2000)return fail("payload_too_large",413,origin);
+      return await adminAddTickets(req,await req.json() as JsonValue,origin);
     }
     if(req.method==="POST"&&path==="sync-inventory"){
       const len=Number(req.headers.get("content-length")||"0");
