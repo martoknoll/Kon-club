@@ -40,3 +40,9 @@ dialog{max-width:610px;width:calc(100% - 25px);max-height:90vh;overflow:auto;bor
 .delete-warning{background:#f3d9cf;border-left:4px solid #a73a45;padding:12px 14px;font-size:13px;line-height:1.5}
 #deleteDetails p{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 #confirmDelete{background:#8c2732;color:#fff}
+
+/* Controles de cada reserva: separación uniforme y saltos de línea claros. */
+.order > div:last-child{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:10px;min-width:0}
+.order > div:last-child > button{flex:0 0 auto;margin:0;white-space:nowrap}
+.order > div:last-child > button.delete-order-btn{margin:0}
+@media(max-width:550px){.order > div:last-child{gap:10px}}
