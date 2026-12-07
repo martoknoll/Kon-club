@@ -947,7 +947,7 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
 
 /* Snatch + Trainspotting: créditos en dos líneas también en iPhone. */
 @media (max-width:760px){
-  #app[data-edition="snatch-trainspotting"] .hero-lead{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-lead{
     font-size:clamp(14px,3.7vw,17px);
     letter-spacing:0;
     line-height:1.26;
@@ -955,29 +955,29 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
 }
 
 /* 06/12 — prueba de identidad óxido / naranja quemado. */
-#app[data-edition="snatch-trainspotting"] .hero h1 span{color:var(--accent)}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero h1 span{color:var(--accent)}
 
 /* Snatch × Trainspotting: tarjetas 2 × 2 en mobile, sin expansión de fanzine. */
 @media (max-width:650px){
-  #app[data-edition="snatch-trainspotting"] .edition-price-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-  #app[data-edition="snatch-trainspotting"] .edition-price-item:last-child{grid-column:auto;}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .edition-price-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .edition-price-item:last-child{grid-column:auto;}
 }
 
 /* KON CLUB 06/12 — dos posters verticales lado a lado. */
-#app[data-edition="snatch-trainspotting"] .poster-stage-duo{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-stage-duo{
   width:min(100%,610px);
   max-width:610px;
   margin-inline:auto;
 }
-#app[data-edition="snatch-trainspotting"] .poster-stage-duo::before{display:none;}
-#app[data-edition="snatch-trainspotting"] .poster-pair{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-stage-duo::before{display:none;}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-pair{
   position:relative;
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:start;
   gap:clamp(8px,1.4vw,18px);
 }
-#app[data-edition="snatch-trainspotting"] .poster-pair .poster-main{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-pair .poster-main{
   display:block;
   min-width:0;
   width:100%;
@@ -988,7 +988,7 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
   border:clamp(4px,.65vw,7px) solid var(--paper);
   box-shadow:10px 12px 0 rgba(0,0,0,.32);
 }
-#app[data-edition="snatch-trainspotting"] .poster-stage-duo .round-stamp{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-stage-duo .round-stamp{
   width:clamp(60px,7vw,91px);
   height:clamp(60px,7vw,91px);
   font-size:clamp(12px,1.5vw,17px);
@@ -997,68 +997,68 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
   outline-width:4px;
 }
 @media (max-width:760px){
-  #app[data-edition="snatch-trainspotting"] .poster-stage-duo{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-stage-duo{
     width:100%;
     max-width:100%;
     padding:8px 0 18px;
     margin-inline:auto;
   }
-  #app[data-edition="snatch-trainspotting"] .poster-pair{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-pair{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px;
     align-items:start;
   }
-  #app[data-edition="snatch-trainspotting"] .poster-pair .poster-main{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-pair .poster-main{
     width:100%;
     aspect-ratio:2 / 3;
     object-fit:cover;
     border:4px solid var(--paper);
     box-shadow:5px 7px 0 rgba(0,0,0,.28);
   }
-  #app[data-edition="snatch-trainspotting"] #heroPoster{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) #heroPoster{
     transform:rotate(-1deg);
   }
-  #app[data-edition="snatch-trainspotting"] #heroPosterSecondary{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) #heroPosterSecondary{
     transform:rotate(1deg);
   }
-  #app[data-edition="snatch-trainspotting"] .poster-stage-duo .round-stamp{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-stage-duo .round-stamp{
     display:none;
   }
 }
 
 /* Snatch + Trainspotting · pósters originales: composición editorial DESKTOP. */
 @media (min-width:761px){
-  #app[data-edition="snatch-trainspotting"] .poster-stage-duo{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-stage-duo{
     width:100%;
     max-width:760px;
     padding:12px 10px 25px;
   }
-  #app[data-edition="snatch-trainspotting"] .poster-pair{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-pair{
     gap:clamp(14px,1.6vw,22px);
     align-items:center;
   }
-  #app[data-edition="snatch-trainspotting"] .poster-pair .poster-main{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-pair .poster-main{
     aspect-ratio:2 / 3;
     object-fit:cover;
     border:7px solid var(--paper);
     box-shadow:14px 17px 0 rgba(0,0,0,.34);
   }
-  #app[data-edition="snatch-trainspotting"] #heroPoster{transform:rotate(-2deg)}
-  #app[data-edition="snatch-trainspotting"] #heroPosterSecondary{transform:rotate(2deg)}
-  #app[data-edition="snatch-trainspotting"] .poster-stage-duo .round-stamp{display:none}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) #heroPoster{transform:rotate(-2deg)}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) #heroPosterSecondary{transform:rotate(2deg)}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .poster-stage-duo .round-stamp{display:none}
 }
 
 /* 06/12: quitar las etiquetas de próxima edición y ganar espacio vertical. */
-#app[data-edition="snatch-trainspotting"] .hero .tiny-row{display:none!important}
-#app[data-edition="snatch-trainspotting"] .hero h1{margin-top:0}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero .tiny-row{display:none!important}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero h1{margin-top:0}
 
 /* 06/12: acercar el título al borde superior, sin alterar el resto del layout. */
-#app[data-edition="snatch-trainspotting"] .hero{padding-top:clamp(22px,2.3vw,32px)}
-@media(max-width:760px){#app[data-edition="snatch-trainspotting"] .hero{padding-top:22px}}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero{padding-top:clamp(22px,2.3vw,32px)}
+@media(max-width:760px){#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero{padding-top:22px}}
 
 /* KON 06/12 — logos al mismo alto visual, separados por un &. */
-#app[data-edition="snatch-trainspotting"] .hero-title-logos{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logos{
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1067,7 +1067,7 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
   gap:clamp(8px,1.2vw,14px);
   margin:0 0 clamp(22px,2.7vw,32px);
 }
-#app[data-edition="snatch-trainspotting"] .hero-title-logo{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logo{
   display:block;
   /* No comprimir cada imagen por separado: eso cambiaba su altura visual. */
   flex:0 0 auto;
@@ -1077,7 +1077,7 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
   min-width:0;
   object-fit:contain;
 }
-#app[data-edition="snatch-trainspotting"] .hero-title-amp{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-amp{
   flex:0 0 auto;
   font-family:'Barlow Condensed',Arial,sans-serif;
   font-weight:700;
@@ -1085,85 +1085,85 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
   line-height:1;
   color:var(--on);
 }
-#app[data-edition="snatch-trainspotting"] .hero-title-logos[hidden]{display:none!important}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logos[hidden]{display:none!important}
 @media (min-width:761px) and (max-width:1100px){
-  #app[data-edition="snatch-trainspotting"] .hero-title-logo{height:clamp(24px,3.3vw,37px)}
-  #app[data-edition="snatch-trainspotting"] .hero-title-amp{font-size:clamp(24px,3.2vw,38px)}
-  #app[data-edition="snatch-trainspotting"] .hero-title-logos{gap:10px}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logo{height:clamp(24px,3.3vw,37px)}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-amp{font-size:clamp(24px,3.2vw,38px)}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logos{gap:10px}
 }
 @media (max-width:760px){
-  #app[data-edition="snatch-trainspotting"] .hero-title-logos{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logos{
     gap:clamp(7px,2vw,11px);
     margin:0 0 22px;
   }
-  #app[data-edition="snatch-trainspotting"] .hero-title-logo{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logo{
     height:clamp(23px,6.2vw,29px);
   }
-  #app[data-edition="snatch-trainspotting"] .hero-title-amp{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-amp{
     font-size:clamp(24px,6vw,31px);
   }
 }
 
 /* Alineación óptica: bajar Trainspotting para centrar la T con Snatch. */
-#app[data-edition="snatch-trainspotting"] .hero-title-logo-trainspotting{transform:translateY(7px)}
-@media(max-width:760px){#app[data-edition="snatch-trainspotting"] .hero-title-logo-trainspotting{transform:translateY(4px)}}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logo-trainspotting{transform:translateY(7px)}
+@media(max-width:760px){#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logo-trainspotting{transform:translateY(4px)}}
 
 /* 06/12 mobile: logos → posters → información → precios → comprar.
    La estructura desktop conserva la columna de texto y los posters laterales. */
 @media (max-width:760px){
-  #app[data-edition="snatch-trainspotting"] .hero{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero{
     display:flex;
     flex-direction:column;
     align-items:stretch;
     gap:0;
   }
-  #app[data-edition="snatch-trainspotting"] .hero > .copy{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero > .copy{
     display:contents;
   }
-  #app[data-edition="snatch-trainspotting"] .hero-title-logos{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logos{
     order:1;
     align-self:stretch;
     margin-bottom:20px;
   }
-  #app[data-edition="snatch-trainspotting"] .hero > .poster-stage{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero > .poster-stage{
     order:2;
     align-self:center;
     margin:0 auto 30px;
   }
-  #app[data-edition="snatch-trainspotting"] .hero-detail{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-detail{
     order:3;
     width:100%;
   }
-  #app[data-edition="snatch-trainspotting"] .edition-price-grid{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .edition-price-grid{
     order:4;
     width:100%;
   }
-  #app[data-edition="snatch-trainspotting"] .hero-actions{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-actions{
     order:5;
     width:100%;
   }
-  #app[data-edition="snatch-trainspotting"] .hero h1[hidden],
-  #app[data-edition="snatch-trainspotting"] .hero .hero-lead[hidden]{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero h1[hidden],
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero .hero-lead[hidden]{
     display:none!important;
   }
 }
 
 /* 06/12 desktop: alinear los logos con el borde izquierdo del contenido. */
 @media(min-width:761px){
-  #app[data-edition="snatch-trainspotting"] .hero-title-logos{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logos{
     justify-content:flex-start;
   }
 }
 
 /* Mobile 06/12: evitar repetir títulos que ya están en los pósters. */
 @media(max-width:760px){
-  #app[data-edition="snatch-trainspotting"] .hero-title-logos{display:none!important}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-title-logos{display:none!important}
 }
 
 /* 06/12 mobile: reducir aire arriba de los pósters y antes de la línea CUÁNDO/DÓNDE. */
 @media(max-width:760px){
-  #app[data-edition="snatch-trainspotting"] .hero{padding-top:12px}
-  #app[data-edition="snatch-trainspotting"] .hero > .poster-stage{
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero{padding-top:12px}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero > .poster-stage{
     margin-bottom:14px;
     padding-top:2px;
     padding-bottom:8px;
@@ -1171,18 +1171,18 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
 }
 
 /* 06/12: CTA de entradas sin flecha y con tipografía más visible. */
-#app[data-edition="snatch-trainspotting"] #heroButton{font-size:clamp(14px,1.3vw,17px)}
-@media(max-width:760px){#app[data-edition="snatch-trainspotting"] #heroButton{font-size:15px}}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) #heroButton{font-size:clamp(14px,1.3vw,17px)}
+@media(max-width:760px){#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) #heroButton{font-size:15px}}
 
 /* Doble función destacada: reflejo editorial suave, solo edición Snatch + Trainspotting. */
-#app[data-edition="snatch-trainspotting"] .edition-price-item:first-child{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .edition-price-item:first-child{
   position:relative;
   isolation:isolate;
   overflow:hidden;
   background:linear-gradient(125deg,rgba(240,120,50,.14),rgba(0,0,0,.15) 55%,rgba(240,120,50,.09));
   border-color:var(--accent);
 }
-#app[data-edition="snatch-trainspotting"] .edition-price-item:first-child::before{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .edition-price-item:first-child::before{
   content:"";
   position:absolute;
   inset:-80% -50%;
@@ -1197,63 +1197,69 @@ button[data-ticket]:disabled{cursor:not-allowed;opacity:.66}
   70%,100%{transform:translateX(85%)}
 }
 @media(prefers-reduced-motion:reduce){
-  #app[data-edition="snatch-trainspotting"] .edition-price-item:first-child::before{animation:none;opacity:0}
+  #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .edition-price-item:first-child::before{animation:none;opacity:0}
 }
 
 /* 06/12: cuatro precios en una grilla 2×2, también en desktop. */
-#app[data-edition="snatch-trainspotting"] .edition-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#app[data-edition="snatch-trainspotting"] .edition-price-grid .edition-price-item:last-child{grid-column:auto}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .edition-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .edition-price-grid .edition-price-item:last-child{grid-column:auto}
 
 /* Prueba reversible: cronograma horizontal + dirección en franja inferior. */
-#app[data-edition="snatch-trainspotting"] .hero-detail{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-detail{
  display:flex;flex-direction:column;max-width:100%;width:100%;gap:0;
 }
-#app[data-edition="snatch-trainspotting"] .hero-detail > div{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-detail > div{
  padding:14px 0;
  min-width:0;
 }
-#app[data-edition="snatch-trainspotting"] .hero-detail > div+div{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-detail > div+div{
  padding-left:0;border-left:0;border-top:1px solid var(--rule);
 }
-#app[data-edition="snatch-trainspotting"] .hero-schedule{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .hero-schedule{
  display:block;width:100%;font-size:inherit;line-height:1.15
 }
-#app[data-edition="snatch-trainspotting"] .schedule-date{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-date{
  display:block;font-size:20px;font-weight:950;line-height:1.08;margin:0 0 13px;letter-spacing:-.015em
 }
-#app[data-edition="snatch-trainspotting"] .schedule-grid{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-grid{
  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:10px
 }
-#app[data-edition="snatch-trainspotting"] .schedule-slot{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-slot{
  display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0
 }
-#app[data-edition="snatch-trainspotting"] .schedule-label{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-label{
  font-size:10px;line-height:1.2;font-weight:900;letter-spacing:.03em;opacity:.75
 }
-#app[data-edition="snatch-trainspotting"] .schedule-slot strong{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-slot strong{
  font-size:clamp(18px,2.2vw,25px);font-weight:950;line-height:1
 }
-#app[data-edition="snatch-trainspotting"] .schedule-bottom{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-bottom{
  display:flex;align-items:flex-start;justify-content:space-between;gap:16px
 }
-#app[data-edition="snatch-trainspotting"] .schedule-address{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-address{
  min-width:0;display:block;flex:1
 }
-#app[data-edition="snatch-trainspotting"] .schedule-address .detail-val{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-address .detail-val{
  display:block;font-size:clamp(12px,1.15vw,15px);line-height:1.25
 }
-#app[data-edition="snatch-trainspotting"] .schedule-end{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-end{
  flex:0 0 auto;display:flex;align-items:flex-end;flex-direction:column;gap:4px;margin:0;padding:0;border:0;
  font-size:10px;letter-spacing:.05em;font-weight:900
 }
-#app[data-edition="snatch-trainspotting"] .schedule-end strong{
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-end strong{
  font-size:20px;letter-spacing:0;line-height:1
 }
-#app[data-edition="snatch-trainspotting"] .schedule-end[hidden]{display:none!important}
+#app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-end[hidden]{display:none!important}
 @media(max-width:760px){
- #app[data-edition="snatch-trainspotting"] .schedule-date{font-size:18px;margin-bottom:12px}
- #app[data-edition="snatch-trainspotting"] .schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}
- #app[data-edition="snatch-trainspotting"] .schedule-slot strong{font-size:23px}
- #app[data-edition="snatch-trainspotting"] .schedule-address .detail-val{font-size:13px}
- #app[data-edition="snatch-trainspotting"] .schedule-end strong{font-size:18px}
+ #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-date{font-size:18px;margin-bottom:12px}
+ #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}
+ #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-slot strong{font-size:23px}
+ #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-address .detail-val{font-size:13px}
+ #app:is([data-edition="snatch-trainspotting"],[data-edition="tokyo-godfathers-klaus"]) .schedule-end strong{font-size:18px}
 }
+
+/* 20/12: título tipográfico temporal hasta recibir los logos originales. */
+#app[data-edition="tokyo-godfathers-klaus"] .hero h1{font-family:Barlow,Arial,sans-serif;font-size:clamp(28px,3.15vw,53px);line-height:1.04;letter-spacing:-.045em;margin:0 0 clamp(22px,2.7vw,32px);max-width:100%;text-wrap:initial;font-weight:900}
+#app[data-edition="tokyo-godfathers-klaus"] .hero h1 span{display:inline;color:var(--accent)}
+#app[data-edition="tokyo-godfathers-klaus"] .hero h1[hidden],#app[data-edition="tokyo-godfathers-klaus"] .hero-lead[hidden],#app[data-edition="tokyo-godfathers-klaus"] .hero-title-logos[hidden]{display:none!important}
+@media(max-width:760px){#app[data-edition="tokyo-godfathers-klaus"] .hero h1{order:1;font-size:clamp(24px,6vw,38px);margin:0 0 14px}}
