@@ -11,10 +11,10 @@ const client=authLib.createClient(config.url,config.publishableKey,{auth:{persis
 let session=null;
 let orders=[];
 $("environmentFilter").value=new URL(window.location.href).searchParams.get("environment")==="test"?"test":"real";
-const EDITION_LABELS={"snatch-trainspotting":"SNATCH × TRAINSPOTTING · 06/12",primetime:"PRIMETIME × TONY · 22/11"};
-const currentEdition=()=>String($("eventFilter").value||"snatch-trainspotting");
+const EDITION_LABELS={"tokyo-godfathers-klaus":"KLAUS × TOKYO GODFATHERS · 20/12","snatch-trainspotting":"SNATCH × TRAINSPOTTING · 06/12",primetime:"PRIMETIME × TONY · 22/11"};
+const currentEdition=()=>String($("eventFilter").value||"tokyo-godfathers-klaus");
 const editionQuery=()=>"?event="+encodeURIComponent(currentEdition());
-$("eventFilter").value=new URL(location.href).searchParams.get("event")==="primetime"?"primetime":"snatch-trainspotting";
+$("eventFilter").value=Object.hasOwn(EDITION_LABELS,new URL(location.href).searchParams.get("event"))?new URL(location.href).searchParams.get("event"):"tokyo-godfathers-klaus";
 let extraSelection=null;
 let selection=null;
 let deleteSelection=null;
@@ -268,9 +268,9 @@ function draw(){
    review.addEventListener("click",()=>openReview(order));
    actions.appendChild(review);
   }
-  if(!isTest&&currentEdition()==="snatch-trainspotting"&&
+  if(!isTest&&["snatch-trainspotting","tokyo-godfathers-klaus"].includes(currentEdition())&&
     ["pending","verified","courtesy"].includes(order.status)&&
-    (order.kon_order_lines||[]).some(l=>["double","trainspotting","post"].includes(l.kon_products?.slug))){
+    (order.kon_order_lines||[]).some(l=>["double","trainspotting","tokyo-godfathers","post"].includes(l.kon_products?.slug))){
    const add=el("button","SUMAR ENTRADAS +");
    add.type="button";
    add.addEventListener("click",()=>openExtra(order));
@@ -297,7 +297,7 @@ function openExtra(order){
  select.replaceChildren();
  (order.kon_order_lines||[]).forEach(line=>{
   const slug=line.kon_products?.slug;
-  if(!["double","trainspotting","post"].includes(slug))return;
+  if(!["double","trainspotting","tokyo-godfathers","post"].includes(slug))return;
   const option=document.createElement("option");
   option.value=slug;
   option.textContent=(line.kon_products?.label||slug)+" · "+line.quantity+" actuales";
