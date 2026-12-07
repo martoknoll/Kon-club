@@ -1,6 +1,11 @@
 // KON CLUB / IDENTIDAD COMPARTIDA WEB + MAIL.
 // Para editar la gráfica de una función, cambiar acá la fecha, flyer y paleta.
 window.KON_BRANDING = {
+  "tokyo-godfathers-klaus": {
+    date: "2026-12-20",
+    flyer: "public/media/klaus-tokyo-2026.svg",
+    palette: {"bg":"#351a1b","on":"#fff2dc","paper":"#f0d6af","ink":"#351a1b","accent":"#e9a65c","secondary":"#9d3439"}
+  },
   "snatch-trainspotting": {
     date: "2026-12-06",
     flyer: "public/media/snatch-trainspotting-2026-12-06.svg",
