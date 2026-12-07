@@ -7,6 +7,7 @@
 window.KON_CHECKOUT = {
   eventKey: "tokyo-godfathers-klaus",
   currency: "ARS",
+  palette: {"bg":"#351a1b","on":"#fff2dc","paper":"#f0d6af","ink":"#351a1b","accent":"#e9a65c","secondary":"#9d3439"},
   allowLive: true, // Registro de pedidos por transferencia externa; la API exige sales_open y stock sincronizado
   legacyFormPublic: false, // El formulario anterior sigue funcionando por separado, sin enlace público duplicado
   legacyFormUrl: "", // Google Form anterior: sigue vendiendo en paralelo

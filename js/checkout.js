@@ -22,8 +22,10 @@ async function apiCall(path,options={}){
 if(!cfg||!site) return;
 const byId=(id)=>document.getElementById(id);
 const event=site.editionDefaults[cfg.eventKey]||site.editionDefaults[site.activeEdition];
-const palette=event.palette;
+const palette=cfg.palette||event.palette;
 Object.entries(palette).forEach(([key,val])=>document.documentElement.style.setProperty('--'+key,val));
+document.documentElement.dataset.checkoutEdition=cfg.eventKey;
+document.querySelector('meta[name="theme-color"]')?.setAttribute('content',palette.bg);
 byId('headerLogo').src=site.assets[event.logo];
 byId('poster').src=site.assets[event.poster];
 byId('eventTitle').textContent=cfg.eventKey==='tokyo-godfathers-klaus'?'KLAUS & TOKYO GODFATHERS':cfg.eventKey==='snatch-trainspotting'?'SNATCH & TRAINSPOTTING':event.lead;

@@ -47,10 +47,19 @@ footer{text-align:center;padding:23px;background:var(--accent);color:var(--ink);
   max-width:100%;
   margin:0 0 9px;
   padding:6px 10px 5px;
-  background:#653827;
-  color:#fff1dd;
+  background:var(--secondary);
+  color:var(--on);
   font-size:10px;
   font-weight:800;
   letter-spacing:.11em;
   line-height:1.15;
 }
+
+/* Keep the previous edition's explicit step-one order at mobile sizes. */
+@media(max-width:950px){
+ .checkout-grid:has(.step[data-step="1"]:not([hidden])){grid-template-areas:"checkout" "summary"}
+ .checkout-grid:has(.step[data-step="1"]:not([hidden])) > .checkout{grid-area:checkout;order:0;min-width:0}
+ .checkout-grid:has(.step[data-step="1"]:not([hidden])) > .summary{grid-area:summary;order:1;min-width:0}
+}
+/* Christmas edition: same layout, warm burgundy and cream. */
+html[data-checkout-edition="tokyo-godfathers-klaus"] .product-feature-badge{background:#8a3035;color:#fff2dc}
