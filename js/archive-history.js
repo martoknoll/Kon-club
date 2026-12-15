@@ -7,7 +7,7 @@ const edition=folder=>kon.archiveEditionNumbers[String(folder)]||null;
 const label=folder=>edition(folder)?'EDICIÓN #'+edition(folder):'EDICIÓN DEL ARCHIVO';
 const validId=id=>/^[A-Za-z0-9_-]{20,80}$/.test(String(id||''));
 const thumb=(id,large=false)=>validId(id)?'https://drive.google.com/thumbnail?id='+id+'&sz='+(large?'w2400':'w1200'):'';
-const safeLocalSrc=src=>/^public\/media\/entradas\/[a-z0-9-]+\.webp$/.test(String(src||''))?src:'';
+const safeLocalSrc=src=>/^(?:public\/media\/entradas\/[a-z0-9-]+\.webp|public\/media\/primetime-38\/entrada-(?:primetime|tony)\.jpg)$/.test(String(src||''))?src:'';
 const ticketSrc=(item,large=false)=>safeLocalSrc(item.src)||thumb(item.id,large);
 const validTicket=item=>Boolean(safeLocalSrc(item.src)||validId(item.id));
 const archivePage=byId('archivo-completo');
