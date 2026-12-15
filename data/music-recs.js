@@ -1,6 +1,19 @@
 /* Portadas provistas por Kon Club; recomendaciones musicales de los fanzines. Agregar un registro por cada nueva edición. */
 window.KON_MUSIC_RECOMMENDATIONS = [
   {
+  "n": 16,
+  "issue": "primetime-tony",
+  "artist": "The Avalanches",
+  "title": "No Bad Memories",
+  "year": "2026",
+  "genre": "Sound collage · Electronic dance music · Nu-disco",
+  "duration": "52 min",
+  "by": "Marto",
+  "headline": "Nostalgia, ruido y alegría por lo vivido",
+  "blurb": "The Avalanches ya me habían cautivado con sus discos anteriores, pero cuando este año escuché el primer adelanto de este disco, quedé fanatizado. Es un collage de sonidos de los 2000, de una época de internet que parece estar quedando atrás. Una mezcla de electrónica y nostalgia por una era marcada por marcas vacías y logos exagerados. Logran hacer un recorrido lleno de melancolía por lo que fuimos, pero también de alegría por lo vivido. Mi disco del año.",
+  "cover": "public/media/primetime-38/no-bad-memories.jpg"
+},
+  {
     "n": 15,
     "issue": "halloween",
     "artist": "System of a Down",
