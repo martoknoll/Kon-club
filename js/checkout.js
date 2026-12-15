@@ -129,7 +129,7 @@ async function loadCatalog(){
    byId('summaryFoot').textContent='La compra queda pendiente hasta que verifiquemos transferencia.';
    byId('copyAlias').disabled=false;
    byId('paymentNotice').hidden=true;
-   byId('completionNotice').innerHTML='<strong>PEDIDO RECIBIDO.</strong> Guardá tu código. El equipo de Kon Club verificará la transferencia manualmente y enviará la confirmación por correo cuando se acredite el pago.';
+   byId('completionNotice').innerHTML='<strong>PEDIDO RECIBIDO.</strong> Guardá tu código. El equipo de Kon Club verificará la transferencia manualmente y enviará la confirmación por correo cuando se acredite el pago.<br><br>Si no ves la confirmación en tu bandeja de entrada, revisá Spam. Si está ahí, marcala como «No es spam» para que los próximos correos del Kon lleguen a tu bandeja de entrada.';
    proof.parentElement.querySelector('small').textContent='PNG, JPG o PDF · Máximo 10 MB';
   }else{
    byId('copyAlias').disabled=true;
