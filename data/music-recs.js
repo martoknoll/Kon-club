@@ -11,7 +11,7 @@ window.KON_MUSIC_RECOMMENDATIONS = [
   "by": "Marto",
   "headline": "Nostalgia, ruido y alegría por lo vivido",
   "blurb": "The Avalanches ya me habían cautivado con sus discos anteriores, pero cuando este año escuché el primer adelanto de este disco, quedé fanatizado. Es un collage de sonidos de los 2000, de una época de internet que parece estar quedando atrás. Una mezcla de electrónica y nostalgia por una era marcada por marcas vacías y logos exagerados. Logran hacer un recorrido lleno de melancolía por lo que fuimos, pero también de alegría por lo vivido. Mi disco del año.",
-  "cover": "public/media/primetime-38/no-bad-memories.jpg"
+  "cover": "public/media/primetime-38/no-bad-memories-original.webp"
 },
   {
     "n": 15,
